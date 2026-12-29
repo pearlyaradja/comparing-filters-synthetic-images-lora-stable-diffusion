@@ -40,7 +40,7 @@ def metrics(y, p):
 
 def main():
     rows = []
-    for f in glob.glob(str(ROOT / "outputs" / "downstream" / "fold*_C*_s*" / "test_predictions.csv")):
+    for f in glob.glob(str(ROOT / "outputs" / "downstream" / "fold*_C*_s[0-9]" / "test_predictions.csv")):
         k, c, s = Path(f).parent.name.split("_")
         d = pd.read_csv(f)
         g = d.groupby("patient_id").agg(prob=("prob_scc", "mean"), frac_scc=("label", "mean"),

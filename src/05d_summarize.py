@@ -18,7 +18,7 @@ NAMES = {"test_macro_f1": "Macro-F1", "test_auc": "AUC", "test_recall_ADC": "Rec
 
 
 def main():
-    files = glob.glob(str(ROOT / "outputs" / "downstream" / "fold*_C*_s*" / "test_metrics.json"))
+    files = glob.glob(str(ROOT / "outputs" / "downstream" / "fold*_C*_s[0-9]" / "test_metrics.json"))
     d = pd.DataFrame([json.load(open(f)) for f in files])
     d = d[~d.cond.isna()]
     n = d.groupby("cond").size()

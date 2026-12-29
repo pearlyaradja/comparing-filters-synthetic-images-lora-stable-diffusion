@@ -58,7 +58,7 @@ def metrics(y, p):
 
 def load():
     rows = []
-    for f in glob.glob(str(ROOT / "outputs" / "downstream" / "fold*_C*_s*" / "test_predictions.csv")):
+    for f in glob.glob(str(ROOT / "outputs" / "downstream" / "fold*_C*_s[0-9]" / "test_predictions.csv")):
         if not Path(f).with_name("test_metrics.json").exists():
             continue  # run belum selesai
         name = Path(f).parent.name  # fold{k}_{C}_s{seed}

@@ -1,0 +1,12 @@
+{
+  "fold": 3,
+  "cond": "C1",
+  "seed": 1,
+  "val_best_macro_f1": 0.85,
+  "val_best_auc": 0.9056204424669385,
+  "test_macro_f1": 0.791269155740171,
+  "test_auc": 0.867537532254281,
+  "test_recall_ADC": 0.7241379310344828,
+  "test_recall_SCC": 0.8707482993197279,
+  "test_acc": 0.7912772585669782
+}
