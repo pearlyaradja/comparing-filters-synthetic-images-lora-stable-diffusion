@@ -1,6 +1,9 @@
-# Select, Then Augment
+# Comparing Filters for Synthetic Images from LoRA-Tuned Stable Diffusion
 
-Code for **"Select, Then Augment: Comparing Filters for LoRA-Generated Synthetic Images in Lung Cancer Histopathology Classification"** (M. H. Pearlyaradja and R. Wijaya, Telkom University).
+Code for **"Comparing Filters for Synthetic Images from LoRA-Tuned Stable Diffusion in Lung Cancer Histopathology Classification"** (M. H. Pearlyaradja and R. Wijaya, Telkom University). Best Paper Award, ICICyTA 2026.
+
+- Try it in your browser: https://pearlyaradja-lung-lab.pages.dev
+- Models: [HistoPearl-Diffusion](https://huggingface.co/Pearlyaradja/HistoPearl-Diffusion) (LoRA adapters) and [HistoPearl-Filter](https://huggingface.co/Pearlyaradja/HistoPearl-Filter) (filter classifiers)
 
 We train one LoRA adapter for Stable Diffusion v1.5 per class (adenocarcinoma, squamous cell carcinoma) and per patient-level fold of [LungHist700](https://doi.org/10.6084/m9.figshare.25459174), generate 10,000 patches, and score each one for class consistency, feature-space realism, and memorization. EfficientNet-B0 classifiers trained with each selection are then compared with real-only training using a patient-cluster bootstrap.
 
@@ -14,6 +17,7 @@ We train one LoRA adapter for Stable Diffusion v1.5 per class (adenocarcinoma, s
 | 4. Filtering | `04a_train_filter_clf.py`, `04b_filter_scores.py`, `04e_select_topn.py` (+ diagnostics `04c`, `04d`, `04f`, `04g`) | filter scores, top-200 selections C1–C4 |
 | 5. Downstream training | `05_train_downstream.py`, `05c_color_check.py`, `05d_summarize.py` | 75 runs (5 folds × 5 conditions × 3 seeds) |
 | 6. Evaluation | `06a_bootstrap.py`, `06b_kid_fid.py`, `06c_plot.py`, `06d_patient_level.py`, `06e_visual_examples.py` | bootstrap CIs, KID/FID, patient-level results |
+| 7. Extra analyses | `07a_random_draws.py`, `07b_color_normalize.py`, `07d_plot_color_norm.py`, `07e_revision_summary.py`, `07f_bootstrap_revision.py` | 105 more runs: color-normalized C1–C4 (60) and nine more random draws R1–R9 (45) |
 
 Conditions: C0 real only, C1 random synthetic, C2 realism, C3 class consistency + memorization, C4 all filters (200 synthetic images per class and fold in C1–C4).
 
@@ -49,6 +53,15 @@ python src/06a_bootstrap.py
 python src/06b_kid_fid.py
 python src/06d_patient_level.py
 python src/06g_copy_check.py
+# extra analyses: color normalization and repeated random draws
+python src/07a_random_draws.py
+python src/07b_color_normalize.py
+# for each fold k, condition C in C1..C4 and seed s in 0..2
+python src/05_train_downstream.py --fold k --cond C --seed s --syn_dir synthetic_colornorm --tag cn
+# for each fold k and random draw R in R1..R9
+python src/05_train_downstream.py --fold k --cond R --seed 0
+python src/07e_revision_summary.py
+python src/07f_bootstrap_revision.py
 ```
 
 The SCC adapter of fold 0 was retrained with `--seed 1234` (see the paper).
@@ -63,11 +76,20 @@ Everything ran on one 6 GB laptop GPU; LoRA training used fp16, gradient checkpo
 - `synthetic_manifest.csv`: prompt, seed, and settings of every generated image
 - `filter/`: per-image filter scores and validation-calibrated thresholds per fold, KID of the synthetic sets per fold (`kid_check.csv`), the retraining check of the fold 0 SCC adapter (`retrain_fold0_scc.csv`)
 - `filter_clf/compare_tta.csv`: validation macro-F1 and AUC of the filter classifiers
-- `selection/selection_N200.csv`: which images were selected for C1–C4
-- `downstream/`: test predictions and metrics of all 75 runs
+- `selection/`: which images were selected for C1–C4 (`selection_N200.csv`) and for the random draws R1–R9 (`selection_N200_random.csv`)
+- `downstream/`: test predictions, metrics and settings of all 180 runs: 75 main runs (`fold{k}_C{0-4}_s{seed}`), 60 with color-normalized synthetic images (`..._cn`), 45 with other random draws (`fold{k}_R{1-9}_s0`)
+- `revision/`: summaries and patient-cluster bootstrap of the 105 extra runs
 - `eval/`: bootstrap CIs and paired differences (also leave-one-fold-out), KID/FID, patient-level results, and the pixel check of the two images flagged as possible copies (`copy_check.csv`, `copy_check.png`)
 
-Generated images, adapters, and classifier weights are too large for the repository and are not included.
+Generated images and weights are too large for the repository. The LoRA adapters and filter classifiers are on Hugging Face (links at the top).
+
+## Website (not part of the paper)
+
+`webapp/` holds the code of Pearlyaradja Lung Lab. `src/08a`-`08k` train and test the extra image checker on the site (real or AI-made, ADC or SCC). They were written after the paper and none of its results depend on them.
+
+The checker's 15 ONNX files are not in this repository. Download them from the [Space](https://huggingface.co/spaces/Pearlyaradja/Pearlyaradja-Lung-Lab/tree/main/static/detector) into `webapp/static/detector/`. The browser runtime is not included either: put `ort.wasm.min.js`, `ort-wasm-simd-threaded.mjs` and `ort-wasm-simd-threaded.wasm` from the `dist/` folder of the npm package `onnxruntime-web` 1.31.1 into `webapp/static/vendor/ort/`. `webapp/prepare_assets.py` rebuilds the gallery, quiz and result files from `outputs/`.
+
+The website and models are for research and education, not for diagnosis.
 
 ## License and data
 

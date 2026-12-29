@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pearlyaradja Lung Lab: Best Paper research on AI-made lung histopathology</title>
+<meta name="description" content="Make AI lung cancer histopathology images, see three automatic quality checks grade them, and test your eye in a real-or-AI quiz. Based on the Best Paper Award study at ICICyTA 2026. Built for medical students.">
+<meta property="og:title" content="Pearlyaradja Lung Lab: Best Paper Award, ICICyTA 2026">
+<meta property="og:description" content="Real photo or AI? Try the award-winning study on AI-made lung cancer slides. Built for medical students, no code needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=95">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#top" class="brand">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="brand-text">Pearlyaradja <em>Lung Lab</em></span>
+  </a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav">
+    <a href="#mulai">Start here</a>
+    <a href="#studio">Make an image</a>
+    <a href="#galeri">Gallery</a>
+    <a href="#kuis">Quiz</a>
+    <a href="#cek">Real or AI?</a>
+    <a href="#hasil">Results</a>
+    <a href="#kamus">Glossary</a>
+    <a href="/profil">Author</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============================================================ HERO -->
+<section class="hx" id="hx">
+  <div class="hx-bg" aria-hidden="true"></div>
+  <div class="hx-copy">
+    <a class="hx-award" href="#paper"><span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1.5l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3 4.2 13.3l.7-4.3-3.1-3 4.3-.6z" fill="currentColor"/></svg></span>Best Paper Award, ICICyTA 2026</a>
+    <h1><span class="hx-l"><span>Lung cancer images made by AI.</span></span> <span class="hx-l hx-l2"><span>Which ones are good enough?</span></span></h1>
+    <p>An award-winning study you can try yourself. Make AI microscope images, watch three automatic checks grade them, and see if you can tell AI from real.</p>
+    <div class="hx-cta">
+      <a class="hx-btn hx-btn-2" href="#kuis">Take the quiz</a>
+      <a class="hx-btn hx-btn-1" href="#studio">Make an image</a>
+    </div>
+    <p class="hx-learn">For learning, not for diagnosis.</p>
+  </div>
+  <div class="arc" id="arc" role="group" aria-label="Examples from the study. Drag sideways to browse."></div>
+  <div class="hx-foot"><span>Drag the slides, or click one to see its report</span><button type="button" id="arc-pause" aria-pressed="false">Pause</button></div>
+</section>
+
+<!-- ============================================================ MULAI -->
+<section id="mulai" class="section">
+  <header class="section-head">
+    <span class="sec-num">00</span>
+    <div>
+      <h2>How this site works</h2>
+      <p>No code needed. Think of it as a small lab: an AI makes "digital slides", and a quality check decides which ones are fit to use.</p>
+    </div>
+  </header>
+
+  <div class="story" id="story">
+    <div class="story-pin">
+      <div class="story-orn" id="story-orn" aria-hidden="true"></div>
+      <div class="story-text">
+        <div class="story-bar" aria-hidden="true"><i id="story-bar"></i></div>
+        <button type="button" class="st on" data-at=".16"><b>The AI makes an image</b><span>It starts from pure noise and cleans it up a little at a time until tissue appears. These are real frames from the study's model.</span></button>
+        <button type="button" class="st" data-at=".56"><b>Three automatic checks</b><span>Is it the right cancer type? Does it look normal? Is it just a copy of a real patient's slide?</span></button>
+        <button type="button" class="st" data-at=".95"><b>The good ones get used</b><span>Images that pass help train a second AI, whose job is telling ADC from SCC. The rest are left out.</span></button>
+      </div>
+      <div class="story-stage" id="story-stage">
+        <div class="story-ring" id="story-ring" aria-hidden="true"></div>
+        <div class="story-grid" id="story-grid"></div>
+        <div class="story-main" id="story-main"></div>
+        <div class="story-checks" id="story-checks"></div>
+        <p class="story-cap" id="story-cap"></p>
+        <div class="story-strip" id="story-strip" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="howto">
+    <a class="how" href="#studio"><b>Make an image</b><p>Pick a cancer type and press the button. About 10 seconds later you get the image and its check results.</p><span class="how-go">Try it →</span></a>
+    <a class="how" href="#galeri"><b>Browse the gallery</b><p>Images that passed and images that were rejected, each with the reason why.</p><span class="how-go">Browse →</span></a>
+    <a class="how" href="#kuis"><b>Take the quiz</b><p>Ten images. Guess which are real photos and which came from the AI. It's harder than it sounds.</p><span class="how-go">Play →</span></a>
+    <a class="how" href="#hasil"><b>Read the results</b><p>Do AI images actually help? Short answer: yes, with some caveats.</p><span class="how-go">Read →</span></a>
+  </div>
+
+  <div class="checks-intro">
+    <h3>The three checks you'll keep seeing</h3>
+    <div class="filter-explain">
+      <div class="fx fx-a"><span class="fx-tag">Check 1 · Class consistency</span><h4>Right cancer type?</h4><p>A <button class="term" data-t="pemeriksa">checker AI</button> trained on real photos gets asked: if we asked for ADC, does this actually look like ADC? If the checker isn't sure, the image is rejected.</p></div>
+      <div class="fx fx-b"><span class="fx-tag">Check 2 · Realism</span><h4>Does it look normal?</h4><p>The image is compared with the 5 most similar real photos. It's rejected if it looks stranger than 95% of the real photos do.</p></div>
+      <div class="fx fx-c"><span class="fx-tag">Check 3 · Memorization</span><h4>Is it a copy?</h4><p>The AI shouldn't just reproduce a patient photo it trained on. That's a privacy problem. If an image is too close to one of those photos, it's rejected.</p></div>
+    </div>
+    <p class="micro">Each check's cutoff was measured on real microscope photos the AI never trained on (see <button class="term" data-t="ambang">threshold</button>).</p>
+  </div>
+</section>
+
+<section class="facts" id="fakta" aria-label="The study in short">
+  <div class="wall-box">
+    <div class="wall-side">
+      <div id="wall-tabs" role="group" aria-label="Parts of the study"><button type="button">Photos</button><button type="button">AI images</button><button type="button">Checks</button><button type="button">Kept</button></div>
+      <div id="wall-txt" aria-live="polite"></div>
+      <div id="wall-ctl"></div>
+    </div>
+    <div id="wall" aria-hidden="true"></div>
+  </div>
+  <div class="spec">
+    <div class="spec-txt">
+      <div id="spec-pick" role="group" aria-label="Pick an image to check"></div>
+      <div aria-live="polite"><h2 id="spec-h"></h2><p id="spec-t"></p></div>
+      <button type="button" id="spec-open">Open its full report</button>
+    </div>
+    <div class="spec-shot"><div id="spec-view"><span class="im-tag" id="spec-tag"></span></div><div id="spec-rows"></div><p id="spec-cap"></p></div>
+  </div>
+</section>
+
+<!-- ============================================================ STUDIO -->
+<section id="studio" class="section section-tint">
+  <header class="section-head">
+    <span class="sec-num">01</span>
+    <div>
+      <h2>Make an image and see how it scores</h2>
+      <p>Pick a cancer type and press the button. You can leave everything else as it is.</p>
+    </div>
+  </header>
+
+  <div class="studio">
+    <form class="recipe" id="recipe" onsubmit="return false">
+      <h3 class="card-title" id="pick-h">Which cancer should the AI make?</h3>
+      <div class="seg seg-cls pick" data-name="cls" role="group" aria-labelledby="pick-h">
+        <button type="button" data-v="adc" class="on" aria-pressed="true"><img src="/static/data/gallery/syn_f0_aca_0520.jpg" alt=""><b>ADC</b><small>Cells line up around open spaces, like glands</small></button>
+        <button type="button" data-v="scc" aria-pressed="false"><img src="/static/data/gallery/syn_f1_scc_0837.jpg" alt=""><b>SCC</b><small>Cells pack together in solid nests</small></button>
+      </div>
+
+      <div class="numline">
+        <label for="seed">Image no.</label>
+        <input id="seed" type="number" value="1000000" min="0" inputmode="numeric">
+        <button type="button" id="dice">New number</button>
+      </div>
+      <p class="micro">Every number makes its own image. Type the same one again and you get the same image back. The technical name is <button type="button" class="term" data-t="seed">seed</button>.</p>
+
+      <details class="adv">
+        <summary>Advanced settings <span>(optional)</span></summary>
+
+        <label class="field-label"><button type="button" class="term" data-t="fold">Fold</button>&nbsp;<span class="plain">(model version)</span></label>
+        <div class="seg seg-small" data-name="fold">
+          <button type="button" data-v="0" class="on">1</button><button type="button" data-v="1">2</button><button type="button" data-v="2">3</button><button type="button" data-v="3">4</button><button type="button" data-v="4">5</button>
+        </div>
+
+        <label class="field-label"><button type="button" class="term" data-t="prompt">Prompt</button>&nbsp;<span class="plain">(requested magnification)</span></label>
+        <div class="seg seg-small" data-name="mag">
+          <button type="button" data-v="20x" class="on">20×</button><button type="button" data-v="40x">40×</button>
+        </div>
+        <p class="micro">Heads up: in this study the AI often ignored the magnification setting.</p>
+
+        <label class="field-label" for="cfg"><button type="button" class="term" data-t="guidance">Guidance scale</button>&nbsp;<span class="plain">(how strictly it follows)</span> <output id="cfg-out" class="mono">4.5</output></label>
+        <input id="cfg" type="range" min="1" max="10" step="0.5" value="4.5">
+        <div class="range-ends"><span>looser</span><span>stricter</span></div>
+        <p class="micro">4.5 worked best in the study. Go much higher and the colors turn too magenta.</p>
+
+        <label class="field-label" for="steps"><button type="button" class="term" data-t="steps">Denoising steps</button>&nbsp;<span class="plain">(smoothness)</span> <output id="steps-out" class="mono">25</output></label>
+        <input id="steps" type="range" min="10" max="40" step="1" value="25">
+        <div class="range-ends"><span>fast, rough</span><span>slow, smooth</span></div>
+      </details>
+
+      <button type="button" class="btn btn-eosin btn-block" id="go">Make an ADC image</button>
+      <p class="micro" id="go-note">The first image takes about a minute because the AI has to load. After that it's around 10 seconds.</p>
+    </form>
+
+    <div class="bench">
+      <div class="slide" id="slide">
+        <div class="slide-label mono"><span id="slide-meta">no image yet</span></div>
+        <div class="slide-img" id="slide-img">
+          <div class="placeholder play" id="play">
+            <canvas aria-hidden="true"></canvas>
+            <div class="play-txt"><b></b><p>Push the cells around, they find their way back. Your image will show up here.</p></div>
+          </div>
+        </div>
+        <p class="pic-cap" id="pic-cap" hidden></p>
+      </div>
+
+      <div class="denoise" id="denoise" hidden>
+        <p class="strip-title">How the image was made, from random noise to tissue</p>
+        <div class="strip" id="strip"></div>
+        <p class="micro">The AI starts with an image full of random noise and cleans it up a little at a time until tissue shows up. This approach is called a <button class="term" data-t="difusi">diffusion model</button>.</p>
+      </div>
+
+      <div class="report" id="report" hidden>
+        <h3 class="card-title">Check report</h3>
+        <p class="report-sum" id="report-sum" aria-live="polite"></p>
+        <div class="filters" id="filters"></div>
+        <div class="nn" id="nn"></div>
+      </div>
+    </div>
+  </div>
+  <aside class="own">
+    <div><h3>Want to run the AI yourself?</h3>
+      <p>The models behind these images are free to download on Hugging Face. If you use them, please cite our paper.</p></div>
+    <div class="own-go"><a class="btn" href="https://huggingface.co/Pearlyaradja/HistoPearl-Diffusion" target="_blank" rel="noopener">Get the models on Hugging Face</a><a class="own-l" href="#paper">How to cite</a></div>
+  </aside>
+</section>
+
+<div class="band" id="band"><div class="band-r" aria-hidden="true"></div><div class="band-r" aria-hidden="true"></div><span class="im-tag">All made by AI</span></div>
+
+<!-- ============================================================ GALERI -->
+<section id="galeri" class="section">
+  <header class="section-head">
+    <span class="sec-num">02</span>
+    <div>
+      <h2>Which images passed, and which didn't</h2>
+      <p>Every example comes from the 10,000 AI images I made for the study. Click one to see why it passed or failed.</p>
+      <details class="from"><summary>Where do these images come from?</summary><p>I made them with an AI that learned from LungHist700, a public dataset of real patient photos. Hover over an image to see the real photo closest to it. They're here to learn from, so please don't use them to diagnose anyone.</p></details>
+    </div>
+  </header>
+  <div class="grade-legend">
+    <button type="button" class="gl g-terbaik" data-v="terbaik" aria-pressed="false"><span class="gbadge"><svg class="gi" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>Best</span><p>Passed all three checks and was actually used in the study to train the ADC/SCC classifier.</p><span class="gl-stat"></span></button>
+    <button type="button" class="gl g-bagus" data-v="bagus" aria-pressed="false"><span class="gbadge"><svg class="gi" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Good</span><p>Passed all three checks but wasn't picked, because there were already enough.</p><span class="gl-stat"></span></button>
+    <button type="button" class="gl g-cek" data-v="cek" aria-pressed="false"><span class="gbadge"><svg class="gi" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v6.5M8 12.6v.4"/></svg>Borderline</span><p>Failed one check.</p><span class="gl-stat"></span></button>
+    <button type="button" class="gl g-buruk" data-v="buruk" aria-pressed="false"><span class="gbadge"><svg class="gi" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>Poor</span><p>Failed two checks or more.</p><span class="gl-stat"></span></button>
+  </div>
+
+  <div class="distbar" id="distbar" title="Click a segment to filter"></div>
+
+  <div class="toolbar">
+    <div class="chips" id="gal-grade"></div>
+    <div class="chips chips-right">
+      <select id="gal-cls" aria-label="Cancer type"><option value="all">ADC + SCC</option><option value="adc">ADC only</option><option value="scc">SCC only</option></select>
+      <select id="gal-why" aria-label="Reason rejected"><option value="all">Any reason</option><option value="a">Wrong type (check 1)</option><option value="b">Looks off (check 2)</option><option value="c">Too close to a photo (check 3)</option></select>
+      <select id="gal-sort" aria-label="Sort">
+        <option value="mix">Shuffled</option>
+        <option value="quality">Best quality first</option>
+        <option value="conf">Clearest type first</option>
+        <option value="real">Most normal-looking</option>
+        <option value="sim_hi">Most similar to a real photo</option>
+        <option value="sim_lo">Least similar to a real photo</option>
+      </select>
+      <select id="gal-fold" aria-label="Model version"><option value="all">All model versions</option><option value="0">Version 1</option><option value="1">Version 2</option><option value="2">Version 3</option><option value="3">Version 4</option><option value="4">Version 5</option></select>
+    </div>
+  </div>
+  <div class="read-tile">
+    <b>Reading a card:</b>
+    <span><i class="dot dot-ok"></i> green = passed</span><span><i class="dot dot-bad"></i> red = failed</span>
+    <span><b>Class</b> = <button class="term" data-t="confidence">confidence</button>, how sure the checker AI is (check 1)</span>
+    <span><b>Realism</b> = <button class="term" data-t="jarak">feature distance</button> to real photos, lower looks more normal (check 2)</span>
+    <span><b>Similar</b> = <button class="term" data-t="kemiripan">similarity</button> to the closest real photo (check 3)</span>
+    <span>Hover over an image to see the real photo it's closest to.</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="center"><button class="btn btn-ghost" id="gal-more" hidden>Show more</button></div>
+  <p class="micro center" id="gal-count" aria-live="polite"></p>
+</section>
+
+<section class="learn" id="belajar" aria-labelledby="learn-h">
+  <div class="learn-top"><h2 id="learn-h">ADC or SCC? Look for yourself</h2><p>These are real patient photos. Drag the slide, zoom in, and watch how the cells are arranged.</p></div>
+  <div class="mic-wrap">
+    <div class="mic" id="mic" tabindex="0" role="group" aria-label="Microscope view. Drag, or use the arrow keys, to move the slide."></div>
+    <div class="mic-zoom"><label for="mic-zoom">Zoom</label><input id="mic-zoom" type="range" min="1" max="3" step="0.05" value="1"></div>
+  </div>
+  <div id="mic-panel" aria-live="polite"></div>
+</section>
+
+<!-- ============================================================ KUIS -->
+<section id="kuis" class="section section-tint">
+  <header class="section-head">
+    <span class="sec-num">03</span>
+    <div>
+      <h2>Quiz: real photo or AI?</h2>
+      <p>Each round has 10 images: five real patient photos and five made by AI. They're all saved in the same format and quality, so the file itself won't give the answer away.</p>
+    </div>
+  </header>
+  <div class="quiz">
+    <div class="quiz-stage">
+      <div class="quiz-img" id="quiz-img"></div>
+      <div class="quiz-progress" id="quiz-progress"></div>
+    </div>
+    <div class="quiz-side">
+      <div class="score-board">
+        <div><span class="mono big" id="q-score">0</span><small>correct</small></div>
+        <div><span class="mono big" id="q-num">1/10</span><small>question</small></div>
+        <div><span class="mono big" id="q-streak">0</span><small>in a row</small></div>
+      </div>
+      <div class="quiz-actions" id="quiz-actions">
+        <button class="btn btn-ans btn-block" data-ans="real">Real microscope photo</button>
+        <button class="btn btn-ans btn-block" data-ans="syn">Made by AI</button>
+        <button class="q-skip" data-ans="skip" type="button">Skip this image <span aria-hidden="true">→</span></button>
+        <p class="q-keys">Keyboard: <kbd>R</kbd> real · <kbd>A</kbd> AI · <kbd>→</kbd> next</p>
+      </div>
+      <div class="quiz-reveal" id="quiz-reveal" aria-live="polite" hidden></div>
+      <details class="tips" open>
+        <summary>What to look for</summary>
+        <ul>
+          <li>Real nuclei usually have fine, varied chromatin texture. In AI images the nuclei sometimes look washed out or too uniform.</li>
+          <li>Watch the cell borders, the stromal fibers, and any pattern that repeats in an odd way.</li>
+          <li>The AI images in this study (<button class="term" data-t="sintetis">synthetic images</button>) lean more magenta and more saturated.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CEK GAMBAR SENDIRI -->
+<section id="cek" class="section">
+  <header class="section-head">
+    <span class="sec-num">04</span>
+    <div>
+      <h2>Your turn: is this image real or AI?</h2>
+      <p>Have an ADC or SCC histopathology image you're curious about? Drop it here. My models will look for traces of AI, then guess whether it's ADC or SCC.</p>
+    </div>
+  </header>
+  <div class="det">
+    <div class="card det-in" id="det-drop">
+      <h3 class="card-title">Check an image</h3>
+      <p>Drag an image here, or pick one from your device. JPG, PNG and WebP all work.</p>
+      <input type="file" id="det-file" accept="image/*" hidden aria-label="Choose an image to check">
+      <button type="button" class="btn" id="det-pick">Choose an image</button>
+      <div class="det-ex"><span>No image at hand? Try one from the study:</span>
+        <button type="button" data-ex="real"><img src="/static/data/detector/real.jpg" alt="" loading="lazy">Real photo</button>
+        <button type="button" data-ex="ai"><img src="/static/data/detector/ai.jpg" alt="" loading="lazy">AI image</button>
+      </div>
+      <progress id="det-bar" max="1" value="0" hidden aria-label="Progress"></progress>
+      <p class="det-msg" id="det-msg" aria-live="polite"></p>
+      <p class="det-priv">Your image stays on your device. The check runs in your browser and nothing gets uploaded. The first check downloads the detector (about 75 MB).</p>
+    </div>
+    <div class="det-out k-empty" id="det-out">
+      <div class="det-res"><h3>Your result will show up here</h3><p>You get one of three answers: likely real, likely AI, or not sure. If an image is too blurry or too small, I'd rather say "not sure" than accuse a real photo.</p></div>
+    </div>
+  </div>
+  <details class="from det-how"><summary>How far can I trust it?</summary>
+    <p>I tested it on 400 real lung photos from another public dataset (LC25000). It called 386 of them real, called none of them AI, and gave no clear answer on 14. On 144 tissue images made with AI settings it had never seen, it caught 120, was unsure about 22 and missed 2.</p>
+    <p>The ADC or SCC guess averages ten models: five from HistoPearl-Filter and five I trained later on more varied colours and zoom levels. On the same 400 outside photos it was confident enough to answer for 199, and 191 of those were right. On 540 photos of study patients the models hadn't trained on, it answered 422 and got 373 right. So it does get some wrong, even when it sounds sure.</p>
+    <p>All of those AI images came from Stable Diffusion 1.5. I haven't tested it on Midjourney, DALL-E or other generators, so an AI image from those could pass as real. The detector is an extra I built for this site and isn't part of the award-winning paper. Please don't use it for diagnosis, or as evidence that someone faked an image.</p>
+  </details>
+</section>
+
+<!-- ============================================================ HASIL -->
+<section id="hasil" class="section">
+  <header class="section-head">
+    <span class="sec-num">04</span>
+    <div>
+      <h2>What the study found</h2>
+      <p>I trained an ADC-vs-SCC classifier with extra AI images and tested it on patients it had never seen.
+         Did it get better? And did checked images help more than unchecked ones?</p>
+    </div>
+  </header>
+
+  <div class="hasil-top">
+    <article class="card f1-card">
+      <div class="f1-top">
+        <div>
+          <p class="f1-k">Best Macro-F1 (setup C2)</p>
+          <p class="f1-big" id="f1-big">…</p>
+          <p class="delta up" id="f1-delta">…</p>
+        </div>
+        <a class="f1-link" href="#res-detail">Details <span aria-hidden="true">›</span></a>
+      </div>
+      <div class="f1-bars" id="f1-bars"></div>
+    </article>
+  <div class="takeaways">
+    <div><span class="tk-n">1</span><p>AI images do help, mostly with ADC. The classifier caught more ADC cases, and its sensitivity went up by about 6 points.</p></div>
+    <div><span class="tk-n">2</span><p>Check 2 ("looks normal") seemed like the best filter at first. Once the image colors were matched to real photos, that lead disappeared. My guess is that this check was partly picking images by color.</p></div>
+    <div><span class="tk-n">3</span><p>Don't read too much into it yet. The data come from 45 patients, and most of the gain came from one model version. This needs testing on a much larger group of patients.</p></div>
+  </div>
+  </div>
+
+  <h3 class="sub-h" id="res-detail">The five training setups we compared</h3>
+  <div class="cond-legend" id="cond-legend"></div>
+
+  <div class="res-grid">
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">How well does the classifier do on new patients?</h3>
+      </div>
+      <div class="chips chips-sm" id="metric-tabs">
+        <button data-v="macro_f1" class="on">Macro-F1</button>
+        <button data-v="auc">AUC</button>
+        <button data-v="recall_ADC">ADC recall</button>
+        <button data-v="recall_SCC">SCC recall</button>
+      </div>
+      <p class="metric-explain" id="metric-explain"></p>
+      <div id="chart-metrics" class="chart"></div>
+      <p class="micro">Dot = average. Line = 95% uncertainty range. Further right is better.</p>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Change compared with real photos only</h3>
+      <div id="table-diffs"></div>
+      <p class="micro">The small number underneath is the <button class="term" data-t="p">p-value (Holm)</button>. <span class="sig-badge">significant</span> means p &lt; 0.05, so the change is unlikely to be luck. "Not yet clear" means it could still be luck.</p>
+    </div>
+    <div class="card">
+      <h3 class="card-title">What if the AI images' colors are matched to real photos?</h3>
+      <div id="chart-colornorm" class="chart"></div>
+      <p class="micro">● original AI colors &nbsp; ◆ colors matched (<button class="term" data-t="warna">color normalization</button>). Scores are <button class="term" data-t="f1">Macro-F1</button>.
+        The check 2 setup (pink) dropped the most.</p>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Is picking images with the checks better than picking at random?</h3>
+      <div id="chart-random" class="chart"></div>
+      <p class="micro">Grey band = 10 rounds of picking 200 images at random, with no checks. Scores are <button class="term" data-t="f1">Macro-F1</button>.</p>
+    </div>
+    <div class="card card-wide">
+      <h3 class="card-title">How many images passed? (out of 1,000 per cancer type per model version)</h3>
+      <div id="table-retention"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CARA KERJA -->
+<section id="tentang" class="section section-tint">
+  <header class="section-head">
+    <span class="sec-num">05</span>
+    <div>
+      <h2>How the study was done</h2>
+      <p>Six stages, in order. Photos from one patient never ended up in both training and testing, so the AI couldn't peek at the answers.</p>
+    </div>
+  </header>
+  <ol class="pipeline">
+    <li><span>1</span><b>Collect photos</b><p>540 ADC and SCC microscope photos from 40 patients (the public LungHist700 dataset), cut into smaller patches.</p></li>
+    <li><span>2</span><b>Train the image maker</b><p><button class="term" data-t="sd">Stable Diffusion</button> got extra training with <button class="term" data-t="lora">LoRA</button> on lung photos: one LoRA for ADC, one for SCC.</p></li>
+    <li><span>3</span><b>Make images</b><p>1,000 images per cancer type for each model version, 10,000 in total.</p></li>
+    <li><span>4</span><b>Check them</b><p>Three automatic checks: right type, normal-looking, and not a copy.</p></li>
+    <li><span>5</span><b>Train the classifier</b><p>A fresh AI learned to tell ADC from SCC using 5 different mixes of data.</p></li>
+    <li><span>6</span><b>Test</b><p>The classifier was tested on patients it had never seen, then we worked out whether the differences were real or just luck.</p></li>
+  </ol>
+
+  <div class="about-grid">
+    <div class="card" id="models">
+      <h3 class="card-title">Download the AI models</h3>
+      <div class="dl"><p><b>HistoPearl-Diffusion</b>: the image maker <span style="white-space:nowrap">(<button class="term" data-t="lora">LoRA</button>),</span> 10 models: 5 versions × ADC/SCC.</p>
+        <a class="btn" href="https://huggingface.co/Pearlyaradja/HistoPearl-Diffusion" target="_blank" rel="noopener" aria-label="Download HistoPearl-Diffusion on Hugging Face">Get HistoPearl-Diffusion (122 MB)</a></div>
+      <div class="dl"><p><b>HistoPearl-Filter</b>: the checker AI (EfficientNet-B0 <button class="term" data-t="pemeriksa">classifier</button>, 3 per version) plus its cutoffs.</p>
+        <a class="btn" href="https://huggingface.co/Pearlyaradja/HistoPearl-Filter" target="_blank" rel="noopener" aria-label="Download HistoPearl-Filter on Hugging Face">Get HistoPearl-Filter (287 MB)</a></div>
+      <p class="micro">HistoPearl is the name I gave the models from this study. Both are free and open on Hugging Face. HistoPearl-Diffusion needs Stable Diffusion 1.5 to run.</p>
+    </div>
+    <div class="card" id="paper">
+      <h3 class="card-title">Paper</h3>
+      <p class="award award-sm"><svg class="aw-i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3 4.2 13.3l.7-4.3-3.1-3 4.3-.6z" fill="currentColor"/></svg>Best Paper Award, ICICyTA 2026</p>
+      <p><i>Comparing Filters for Synthetic Images from LoRA-Tuned Stable Diffusion in Lung Cancer Histopathology Classification</i>. ICICyTA 2026.</p>
+      <p>Muhammad Hanif Pearlyaradja and Rifki Wijaya, Telkom University</p>
+      <p>If the models, the images or the results help your work, please cite the paper:</p>
+      <pre id="bib" tabindex="0" aria-label="BibTeX citation">@inproceedings{pearlyaradja2026lungfilters,
+  title     = {Comparing Filters for Synthetic Images from LoRA-Tuned Stable Diffusion in Lung Cancer Histopathology Classification},
+  author    = {Pearlyaradja, Muhammad Hanif and Wijaya, Rifki},
+  booktitle = {International Conference on Intelligent Cybernetics Technology and Applications (ICICyTA)},
+  year      = {2026},
+  note      = {Best Paper Award}
+}</pre>
+      <button type="button" class="btn" id="bib-copy" aria-live="polite">Copy the citation</button>
+    </div>
+    <div class="card" id="collab">
+      <h3 class="card-title">Work with me</h3>
+      <p>I'd like to take this study further, and I'm open to research collaborations. These are the gaps I'd start with:</p>
+      <ul><li>A larger group of patients. This study had 40.</li><li>Slides from other hospitals, scanners and stains.</li><li>Pathologists rating the AI images. None have so far.</li></ul>
+      <p>If you have data, expertise or a research group working on this, send me a message.</p>
+      <a class="btn" href="https://www.linkedin.com/in/hanif-pearlyaradja/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    </div>
+    <div class="card" id="license">
+      <h3 class="card-title">License and data</h3>
+      <p>Real photos: LungHist700 (CC BY 4.0). Base AI: Stable Diffusion 1.5 (CreativeML OpenRAIL-M license), which forbids using it for medical advice or for interpreting medical results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ KAMUS -->
+<section id="kamus" class="section">
+  <header class="section-head">
+    <span class="sec-num">06</span>
+    <div>
+      <h2>Glossary</h2>
+      <p>The technical terms on this site, in everyday language. Any word with a dotted underline can be clicked to see what it means.</p>
+    </div>
+  </header>
+  <input id="kamus-search" class="kamus-search" type="search" placeholder="Search a term, e.g. AUC, seed, LoRA…">
+  <div class="chips kamus-cats" id="kamus-cats"></div>
+  <div class="kamus" id="kamus-list"></div>
+  <div class="center"><button class="btn btn-ghost" id="kamus-more" type="button" hidden>Show all terms</button></div>
+</section>
+</main>
+
+<aside class="me">
+  <img src="/static/img/hanif.jpg" alt="Muhammad Hanif Pearlyaradja">
+  <div><p>I made this site to help people learn. Most of the tissue here is AI-made, so please don't diagnose anyone with it.</p><a href="/profil">Muhammad Hanif Pearlyaradja</a></div>
+</aside>
+
+<footer class="foot">
+  <span class="brand-mark sm" aria-hidden="true"><i></i><i></i><i></i></span>
+  Pearlyaradja Lung Lab <a href="#models">Download the models</a> <a href="#paper">Cite the paper</a>
+  <button type="button" id="fx-switch" hidden></button>
+</footer>
+
+<!-- Gallery detail -->
+<dialog id="detail" class="detail">
+  <button class="close" id="detail-close" aria-label="Close">×</button>
+  <div class="detail-body" id="detail-body"></div>
+</dialog>
+
+<!-- Term popover -->
+<div class="pop" id="pop" hidden><b id="pop-t"></b><p id="pop-d"></p><a href="#kamus" id="pop-more">See all terms →</a></div>
+
+<nav class="path" id="path" aria-label="Your study path">
+  <i id="path-fill" aria-hidden="true"></i>
+  <ol id="path-steps"></ol>
+  <span id="path-count" aria-live="polite"></span>
+  <button type="button" id="path-next"></button>
+</nav>
+<script src="/static/fx.js?v=6"></script>
+<script src="/static/app.js?v=44"></script>
+<script src="/static/detector.js?v=4"></script>
+</body>
+</html>

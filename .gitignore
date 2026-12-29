@@ -24,9 +24,6 @@ __pycache__/
 *.pyo
 .ipynb_checkpoints/
 
-# Claude Code local config
-.claude/settings.local.json
-
 # VS Code
 .vscode/
 
@@ -38,29 +35,21 @@ Thumbs.db
 *.log
 wandb/
 
-# Catatan internal & naskah paper (tidak dipublikasikan)
-CLAUDE.md
-CATATAN_HASIL.md
-RANCANGAN_TAHAP5.md
-.claude/
-paper/main.tex
-paper/main.pdf
-paper/*.zip
-paper/figs/
-
 # Dataset metadata (unduh dari sumber LungHist700)
 data/metadata.csv
 
-# Perbandingan eksternal (tidak dipakai di paper)
-src/06f_kid_protocol_paper.py
+# Catatan, naskah, dan dokumen pribadi (tidak dipublikasikan)
+paper/*
+!paper/make_figures.py
 
 # Skrip runner lokal
 src/*.ps1
 
-# Versi kedua naskah
-paper/main_2021.*
-paper/Paper_*.pdf
+# Web demo: aset & salinan bobot hasil webapp/prepare_assets.py (dibuat ulang, besar)
+webapp/build/
+webapp/static/data/
+# Bobot pemeriksa gambar di web (unduh dari Hugging Face Space)
+webapp/static/detector/*.onnx
 
-# Backup naskah & formulir revisi konferensi (tidak dipublikasikan)
-paper/_backup/
-paper/*.xlsx
+# ONNX Runtime Web (pihak ketiga, unduh dari npm; lihat README)
+webapp/static/vendor/ort/
